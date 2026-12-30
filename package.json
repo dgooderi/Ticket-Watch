@@ -1,0 +1,54 @@
+{
+  "name": "token-watch",
+  "displayName": "Token Watch",
+  "description": "Show observed Copilot Chat token usage from local OpenTelemetry files.",
+  "version": "0.1.0",
+  "publisher": "dgooderi",
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.cjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenWatch.showDetails",
+        "title": "Token Watch: Show Usage"
+      },
+      {
+        "command": "tokenWatch.selectConversation",
+        "title": "Token Watch: Select Conversation"
+      },
+      {
+        "command": "tokenWatch.configureTelemetry",
+        "title": "Token Watch: Configure Local Copilot Telemetry"
+      }
+    ],
+    "configuration": {
+      "title": "Token Watch",
+      "properties": {
+        "tokenWatch.telemetryFiles": {
+          "type": "array",
+          "scope": "machine",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional absolute paths to local Copilot OpenTelemetry JSONL files. When empty, Token Watch uses enabled Copilot file exporters configured in this VS Code profile."
+        }
+      }
+    }
+  }
+}
